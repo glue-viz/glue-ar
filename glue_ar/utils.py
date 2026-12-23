@@ -16,7 +16,6 @@ from glue.viewers.volume3d.layer_state import VolumeLayerState3D
 from glue.viewers.volume3d.viewer_state import VolumeViewerState3D
 from numpy import array, inf, isnan, ndarray
 
-
 IPYVUETIFY_MAJOR_VERSION = int(version("ipyvuetify").split(".")[0])
 
 

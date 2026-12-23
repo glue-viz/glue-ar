@@ -1,8 +1,9 @@
 from typing import cast
 from unittest.mock import MagicMock
-from glue_ar.utils import IPYVUETIFY_MAJOR_VERSION
 
 from pytest import importorskip
+
+from glue_ar.utils import IPYVUETIFY_MAJOR_VERSION
 
 importorskip("glue_jupyter")
 
