@@ -3,6 +3,8 @@ from unittest.mock import MagicMock
 
 from pytest import importorskip
 
+from glue_ar.utils import IPYVUETIFY_MAJOR_VERSION
+
 importorskip("glue_jupyter")
 
 from glue_jupyter import JupyterApplication
@@ -14,6 +16,8 @@ from glue_jupyter.ipyvolume.volume import IpyvolumeVolumeView
 from glue_ar.common.tests.test_base_dialog import BaseExportDialogTest, DummyState
 from glue_ar.jupyter.export_dialog import JupyterARExportDialog
 from glue_ar.tests.helpers import DRACOPY_INSTALLED
+
+WIDGET_TEXT_KEY = "title" if IPYVUETIFY_MAJOR_VERSION == 3 else "text"
 
 
 class TestJupyterExportDialog(BaseExportDialogTest):
@@ -41,25 +45,25 @@ class TestJupyterExportDialog(BaseExportDialogTest):
     def test_default_ui(self):
         assert self.dialog.dialog_open
         assert self.dialog.layer_items == [
-            {"text": "Volume Data", "value": 0},
-            {"text": "Scatter Data", "value": 1}
+            {WIDGET_TEXT_KEY: "Volume Data", "value": 0},
+            {WIDGET_TEXT_KEY: "Scatter Data", "value": 1}
         ]
         assert self.dialog.layer_selected == 0
-        compression_items = [{"text": "None", "value": 0}]
+        compression_items = [{WIDGET_TEXT_KEY: "None", "value": 0}]
         if DRACOPY_INSTALLED:
-            compression_items.append({"text": "Draco", "value": 1})
+            compression_items.append({WIDGET_TEXT_KEY: "Draco", "value": 1})
         assert self.dialog.compression_items == compression_items
         assert self.dialog.compression_selected == 0
         assert self.dialog.filetype_items == [
-            {"text": "glB", "value": 0},
-            {"text": "glTF", "value": 1},
-            {"text": "USDZ", "value": 2},
-            {"text": "USDC", "value": 3},
-            {"text": "USDA", "value": 4},
-            {"text": "STL", "value": 5},
+            {WIDGET_TEXT_KEY: "glB", "value": 0},
+            {WIDGET_TEXT_KEY: "glTF", "value": 1},
+            {WIDGET_TEXT_KEY: "USDZ", "value": 2},
+            {WIDGET_TEXT_KEY: "USDC", "value": 3},
+            {WIDGET_TEXT_KEY: "USDA", "value": 4},
+            {WIDGET_TEXT_KEY: "STL", "value": 5},
         ]
         assert self.dialog.filetype_selected == 0
-        assert {item["text"] for item in self.dialog.method_items} == {"Isosurface", "Voxel"}
+        assert {item[WIDGET_TEXT_KEY] for item in self.dialog.method_items} == {"Isosurface", "Voxel"}
         assert self.dialog.method_selected == 0
         assert self.dialog.has_layer_options
 
@@ -100,17 +104,17 @@ class TestJupyterExportDialog(BaseExportDialogTest):
 
         state.layer = "Scatter Data"
         assert self.dialog.method_selected == 0
-        assert self.dialog.method_items == [{"text": "Scatter", "value": 0}]
+        assert self.dialog.method_items == [{WIDGET_TEXT_KEY: "Scatter", "value": 0}]
         assert self.dialog.has_layer_options
 
         state.layer = "Volume Data"
-        assert self.dialog.method_items[self.dialog.method_selected]["text"] == state.method
-        assert {item["text"] for item in self.dialog.method_items} == {"Isosurface", "Voxel"}
+        assert self.dialog.method_items[self.dialog.method_selected][WIDGET_TEXT_KEY] == state.method
+        assert {item[WIDGET_TEXT_KEY] for item in self.dialog.method_items} == {"Isosurface", "Voxel"}
         assert self.dialog.has_layer_options
 
         state.layer = "Scatter Data"
         assert self.dialog.method_selected == 0
-        assert self.dialog.method_items == [{"text": "Scatter", "value": 0}]
+        assert self.dialog.method_items == [{WIDGET_TEXT_KEY: "Scatter", "value": 0}]
         assert self.dialog.has_layer_options
 
     def test_on_cancel(self):

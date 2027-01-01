@@ -44,7 +44,7 @@ test = [
 
 qt = [
     "glue-qt",
-    "PyQt5",
+    "PyQt5<5.15.12",
 ]
 
 jupyter = [
