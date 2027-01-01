@@ -1,6 +1,6 @@
 from collections.abc import Iterable, Iterator
 from contextlib import suppress
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from numbers import Number
 from os.path import abspath, dirname, join
 from typing import Literal, overload
@@ -16,7 +16,10 @@ from glue.viewers.volume3d.layer_state import VolumeLayerState3D
 from glue.viewers.volume3d.viewer_state import VolumeViewerState3D
 from numpy import array, inf, isnan, ndarray
 
-IPYVUETIFY_MAJOR_VERSION = int(version("ipyvuetify").split(".")[0])
+try:
+    IPYVUETIFY_MAJOR_VERSION = int(version("ipyvuetify").split(".")[0])
+except PackageNotFoundError:
+    IPYVUETIFY_MAJOR_VERSION = None
 
 
 # Backwards compatibility for Python < 3.10
